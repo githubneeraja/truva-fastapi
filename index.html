@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <h1>Student Management</h1>
+        <p>Add a new student and view the current roster from the FastAPI backend.</p>
+
+        <form id="student-form" class="student-form">
+          <label>
+            <span>Name</span>
+            <input type="text" id="name" placeholder="Enter name" required />
+          </label>
+          <label>
+            <span>Age</span>
+            <input type="number" id="age" min="1" placeholder="Enter age" required />
+          </label>
+          <label>
+            <span>Major</span>
+            <input type="text" id="major" placeholder="Enter major" required />
+          </label>
+          <button type="submit">Add Student</button>
+        </form>
+
+        <div id="status" class="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Students</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Major</th>
+            </tr>
+          </thead>
+          <tbody id="student-list">
+            <tr>
+              <td colspan="4">Loading students...</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
