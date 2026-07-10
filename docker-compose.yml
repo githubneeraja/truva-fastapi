@@ -1,11 +1,36 @@
-version: "3.9"
-
 services:
+  db:
+    image: postgres:17
+    container_name: truva-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Sql*123
+      POSTGRES_DB: student.db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d student.db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   fastapi:
     build: .
     container_name: truva-fastapi
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: on-failure
+    environment:
+      DATABASE_URL: postgresql://postgres:Sql*123@db:5432/student.db
     ports:
       - "8010:8010"
     volumes:
       - .:/app
     command: uvicorn main:app --host 0.0.0.0 --port 8010
+
+volumes:
+  postgres_data:
